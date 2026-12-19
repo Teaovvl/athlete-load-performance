@@ -1,0 +1,5 @@
+dist/index.html                    0.41 kB │ gzip:   0.27 kB
+dist/assets/index-LeuIqkBS.css     9.51 kB │ gzip:   2.72 kB
+dist/assets/browser-QflZR5kW.js  314.56 kB │ gzip: 104.17 kB
+dist/assets/index-BjhfLuIU.js    731.22 kB │ gzip: 215.15 kB
+✓ built in 2.66s

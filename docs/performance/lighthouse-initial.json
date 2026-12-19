@@ -1,0 +1,24 @@
+{
+  "login": {
+    "score": 100,
+    "fcpMs": 755,
+    "lcpMs": 755,
+    "tbtMs": 35,
+    "speedIndexMs": 755,
+    "jsFiles": 2,
+    "jsTransferKb": 313,
+    "jsSizeKb": 1021,
+    "jsBootupMs": 132
+  },
+  "sensorLog": {
+    "score": 69,
+    "fcpMs": 1214,
+    "lcpMs": 1882,
+    "tbtMs": 4799,
+    "speedIndexMs": 2981,
+    "jsFiles": 2,
+    "jsTransferKb": 0,
+    "jsSizeKb": 1021,
+    "jsBootupMs": 2942
+  }
+}
