@@ -1,0 +1,17 @@
+dist/index.html                              0.41 kB │ gzip:   0.27 kB
+dist/assets/index-LeuIqkBS.css               9.51 kB │ gzip:   2.72 kB
+dist/assets/useSessions-D4T8v1v8.js          0.24 kB │ gzip:   0.20 kB
+dist/assets/NotFoundPage-DZhvnKxk.js         0.25 kB │ gzip:   0.21 kB
+dist/assets/PageHeader-Du4AUmLh.js           0.27 kB │ gzip:   0.19 kB
+dist/assets/Card-B0jgsKCd.js                 0.39 kB │ gzip:   0.22 kB
+dist/assets/useAthletes-CI2_jf7D.js          0.76 kB │ gzip:   0.46 kB
+dist/assets/AthletesPage-gPqSA7oi.js         2.25 kB │ gzip:   0.95 kB
+dist/assets/SensorLogPage-iXkGDxEg.js        2.67 kB │ gzip:   1.38 kB
+dist/assets/SettingsPage-BLL0jm1E.js         4.14 kB │ gzip:   1.63 kB
+dist/assets/SessionsPage-DKpzOoFY.js         4.43 kB │ gzip:   1.67 kB
+dist/assets/DashboardPage-CgP4luj6.js        5.14 kB │ gzip:   2.06 kB
+dist/assets/AthleteDetailPage-3oXi3B4b.js    5.74 kB │ gzip:   2.23 kB
+dist/assets/index-CRkHdHwR.js              287.20 kB │ gzip:  96.00 kB
+dist/assets/browser-CF1yX_3J.js            314.56 kB │ gzip: 104.18 kB
+dist/assets/chartTheme-Dgoy9ZN9.js         430.35 kB │ gzip: 115.63 kB
+✓ built in 2.50s
