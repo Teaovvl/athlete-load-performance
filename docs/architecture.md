@@ -109,22 +109,24 @@ src/
 │   ├── router.tsx                 # routes, RequireAuth guard, React.lazy pages
 │   ├── layout/AppLayout.tsx       # sidebar, header, <Outlet/>
 │   └── styles.css
-├── pages/                         # Dashboard, Athletes, AthleteDetail, Sessions, Settings, Login, NotFound
+├── pages/                         # Dashboard, Athletes, AthleteDetail, Sessions, SensorLog, Settings, Login, NotFound
 ├── features/
 │   ├── auth/        api · model/authSlice · containers (Login, RequireAuth, UserMenu, Profile) · components
 │   ├── athletes/    api · model/athletesSlice · hooks/useAthletes · containers · components
 │   ├── sessions/    api · model/sessionsSlice · hooks/useSessions · containers · components
 │   ├── workload/    api · lib/adapters/* · lib/fusion.ts · model/workloadSlice · model/selectors · containers · components (charts)
 │   ├── alerts/      model/alertsSlice (derived alerts) · containers · components
+│   ├── sensorLog/   api · model/sensorLogSlice · hooks/useSensorLog · lib/rows.ts · containers · components (virtualized grid)
 │   └── settings/    model/settingsSlice · containers · components
 ├── shared/
 │   ├── ui/          AsyncView, Card, StatTile, RiskBadge, Spinner, ErrorState, EmptyState, PageHeader
 │   ├── hooks/       store (typed hooks), useEnsureLoaded, useDebouncedValue
 │   ├── lib/         workload (ACWR, risk), dates
+│   ├── perf/        perfStats (render counters, <Profiler> callback)
 │   └── types/       AsyncStatus
 ├── core/
 │   ├── api/         httpClient, apiConfig
 │   ├── domain/      types.ts
 │   └── storage/     localStore
-└── mocks/           db.ts (data generator), handlers.ts (REST endpoints), browser.ts
+└── mocks/           db.ts (data generator), archive.ts (sensor log, ~10,000 rows), handlers.ts (REST endpoints), browser.ts
 ```
