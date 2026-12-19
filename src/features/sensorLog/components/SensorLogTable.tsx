@@ -26,7 +26,7 @@ export function SensorLogTable({ rows, sort, selectedKey, onSort, onSelect }: Se
               key={row.key}
               row={row}
               selected={row.key === selectedKey}
-              onSelect={() => onSelect(row.key)}
+              onSelect={onSelect}
             />
           ))}
         </div>

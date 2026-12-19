@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { countRender } from '@/shared/perf/perfStats';
 import type { SensorLogRow as Row } from '../lib/rows';
 
@@ -6,16 +7,20 @@ const fmt = (value: number | undefined) => (value === undefined ? '—' : value.
 interface SensorLogRowProps {
   row: Row;
   selected: boolean;
-  onSelect: () => void;
+  onSelect: (key: string) => void;
 }
 
-export function SensorLogRow({ row, selected, onSelect }: SensorLogRowProps) {
+/**
+ * React.memo: the row re-renders only when its own props change. Selecting a
+ * record re-renders two rows (old and new selection) instead of all of them.
+ */
+export const SensorLogRow = memo(function SensorLogRow({ row, selected, onSelect }: SensorLogRowProps) {
   countRender('SensorLogRow');
   return (
     <div
       role="row"
       className={`log-grid__row${selected ? ' log-grid__row--selected' : ''}`}
-      onClick={onSelect}
+      onClick={() => onSelect(row.key)}
     >
       <div>{row.date}</div>
       <div className="log-grid__name">{row.athleteName}</div>
@@ -35,4 +40,4 @@ export function SensorLogRow({ row, selected, onSelect }: SensorLogRowProps) {
       </div>
     </div>
   );
-}
+});
