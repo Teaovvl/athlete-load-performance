@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, type CSSProperties } from 'react';
 import { countRender } from '@/shared/perf/perfStats';
 import type { SensorLogRow as Row } from '../lib/rows';
 
@@ -8,18 +8,21 @@ interface SensorLogRowProps {
   row: Row;
   selected: boolean;
   onSelect: (key: string) => void;
+  /** Absolute position inside the virtual list (set by react-window). */
+  style?: CSSProperties;
 }
 
 /**
  * React.memo: the row re-renders only when its own props change. Selecting a
  * record re-renders two rows (old and new selection) instead of all of them.
  */
-export const SensorLogRow = memo(function SensorLogRow({ row, selected, onSelect }: SensorLogRowProps) {
+export const SensorLogRow = memo(function SensorLogRow({ row, selected, onSelect, style }: SensorLogRowProps) {
   countRender('SensorLogRow');
   return (
     <div
       role="row"
       className={`log-grid__row${selected ? ' log-grid__row--selected' : ''}`}
+      style={style}
       onClick={() => onSelect(row.key)}
     >
       <div>{row.date}</div>
