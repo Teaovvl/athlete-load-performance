@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { SessionFilter } from '../lib/rows';
 
 const SESSION_FILTERS: { value: SessionFilter; label: string }[] = [
@@ -16,7 +17,7 @@ interface SensorLogToolbarProps {
   onSessionTypeChange: (value: SessionFilter) => void;
 }
 
-export function SensorLogToolbar({
+export const SensorLogToolbar = memo(function SensorLogToolbar({
   query,
   sessionType,
   shown,
@@ -50,4 +51,4 @@ export function SensorLogToolbar({
       </span>
     </div>
   );
-}
+});

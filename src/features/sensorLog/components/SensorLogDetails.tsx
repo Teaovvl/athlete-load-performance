@@ -1,10 +1,11 @@
+import { memo } from 'react';
 import type { Modality } from '@/core/domain/types';
 import type { SensorLogRow } from '../lib/rows';
 
 const LABELS: Record<Modality, string> = { gps: 'GPS', hr: 'Heart rate', imu: 'Accelerometer', rpe: 'RPE' };
 
 /** Modality breakdown of the selected record. */
-export function SensorLogDetails({ row }: { row: SensorLogRow | null }) {
+export const SensorLogDetails = memo(function SensorLogDetails({ row }: { row: SensorLogRow | null }) {
   if (!row) return <p className="muted">Select a record to see its modality breakdown.</p>;
   return (
     <div className="log-details" data-testid="log-details">
@@ -22,4 +23,4 @@ export function SensorLogDetails({ row }: { row: SensorLogRow | null }) {
       </span>
     </div>
   );
-}
+});

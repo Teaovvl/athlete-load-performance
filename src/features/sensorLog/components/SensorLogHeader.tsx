@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { SortKey, SortState } from '../lib/rows';
 import { COLUMNS } from './columns';
 
@@ -6,7 +7,7 @@ interface SensorLogHeaderProps {
   onSort: (key: SortKey) => void;
 }
 
-export function SensorLogHeader({ sort, onSort }: SensorLogHeaderProps) {
+export const SensorLogHeader = memo(function SensorLogHeader({ sort, onSort }: SensorLogHeaderProps) {
   return (
     <div className="log-grid__row log-grid__row--head" role="row">
       {COLUMNS.map((col) => {
@@ -26,4 +27,4 @@ export function SensorLogHeader({ sort, onSort }: SensorLogHeaderProps) {
       })}
     </div>
   );
-}
+});

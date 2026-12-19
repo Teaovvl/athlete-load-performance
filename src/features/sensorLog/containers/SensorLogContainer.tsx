@@ -1,4 +1,4 @@
-import { Profiler, useState } from 'react';
+import { Profiler, useCallback, useMemo, useState } from 'react';
 import { useAthletes } from '@/features/athletes';
 import { selectFusionWeights } from '@/features/settings';
 import { recordCommit } from '@/shared/perf/perfStats';
@@ -20,15 +20,28 @@ export function SensorLogContainer() {
   const [sort, setSort] = useState<SortState>({ key: 'date', dir: 'desc' });
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
-  // Initial version: all data processing runs again on every render
-  // (each keystroke, each click), and new callbacks are created every time.
-  const rows = buildRows(entries, athletes, weights);
-  const visible = filterAndSortRows(rows, query, sessionType, sort);
-  const summary = summarize(visible);
-  const selected = visible.find((row) => row.key === selectedKey) ?? null;
+  // useMemo: expensive processing runs only when its inputs change.
+  // Fusion of ~10,000 records depends on the data and the fusion weights only,
+  // so typing in the search box or selecting a row no longer repeats it.
+  const rows = useMemo(() => buildRows(entries, athletes, weights), [entries, athletes, weights]);
+  const visible = useMemo(
+    () => filterAndSortRows(rows, query, sessionType, sort),
+    [rows, query, sessionType, sort],
+  );
+  const summary = useMemo(() => summarize(visible), [visible]);
+  const selected = useMemo(
+    () => visible.find((row) => row.key === selectedKey) ?? null,
+    [visible, selectedKey],
+  );
 
-  const handleSort = (key: SortKey) =>
-    setSort((prev) => ({ key, dir: prev.key === key && prev.dir === 'desc' ? 'asc' : 'desc' }));
+  // useCallback: the same function object on every render, so memoized
+  // children (React.memo) do not re-render because of a "new" callback.
+  const handleSort = useCallback(
+    (key: SortKey) =>
+      setSort((prev) => ({ key, dir: prev.key === key && prev.dir === 'desc' ? 'asc' : 'desc' })),
+    [],
+  );
+  const handleSelect = useCallback((key: string) => setSelectedKey(key), []);
 
   return (
     <AsyncView status={status} error={error} onRetry={reload} loadingLabel="Loading sensor log…">
@@ -39,8 +52,8 @@ export function SensorLogContainer() {
           sessionType={sessionType}
           shown={visible.length}
           total={rows.length}
-          onQueryChange={(value) => setQuery(value)}
-          onSessionTypeChange={(value) => setSessionType(value)}
+          onQueryChange={setQuery}
+          onSessionTypeChange={setSessionType}
         />
         <SensorLogDetails row={selected} />
         <Profiler id="SensorLogTable" onRender={recordCommit}>
@@ -49,7 +62,7 @@ export function SensorLogContainer() {
             sort={sort}
             selectedKey={selectedKey}
             onSort={handleSort}
-            onSelect={(key) => setSelectedKey(key)}
+            onSelect={handleSelect}
           />
         </Profiler>
       </Card>
