@@ -9,10 +9,10 @@ Versions:
 
 | Label | Git | What changed |
 |---|---|---|
-| initial | tag `v1-initial` | unoptimized version |
+| initial | branch `v1-initial` | unoptimized version |
 | step1-memo | commit "Optimize rendering…" | `React.memo`, `useMemo`, `useCallback` |
 | step2-virtualization | commit "Virtualize…" | `react-window` list virtualization |
-| optimized | tag `v2-optimized` | + route-level lazy loading (`React.lazy`, `Suspense`) |
+| optimized | branch `v2-optimized` | + route-level lazy loading (`React.lazy`, `Suspense`) |
 
 ## Rendering: Sensor log page (9,543 records)
 

@@ -11,8 +11,8 @@ sorting and row selection. Every row also runs a multimodal fusion calculation.
 
 | Version | Git | Description |
 |---|---|---|
-| Initial | tag [`v1-initial`](../../tree/v1-initial) | Performance problems on purpose: all ~10,000 rows in the DOM, data processing on every render, new callbacks on every render, one big bundle |
-| Optimized | tag [`v2-optimized`](../../tree/v2-optimized), branch `main` | `React.memo`, `useMemo`, `useCallback`, `react-window` virtualization, `React.lazy` + `Suspense` |
+| Initial | branch [`v1-initial`](../../tree/v1-initial) | Performance problems on purpose: all ~10,000 rows in the DOM, data processing on every render, new callbacks on every render, one big bundle |
+| Optimized | branch [`v2-optimized`](../../tree/v2-optimized); `main` = optimized code + measurements and report | `React.memo`, `useMemo`, `useCallback`, `react-window` virtualization, `React.lazy` + `Suspense` |
 
 Each optimization is a separate commit, so its effect can be measured on its own.
 
