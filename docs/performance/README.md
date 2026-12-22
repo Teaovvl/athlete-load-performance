@@ -32,6 +32,21 @@ Versions:
 Interaction time = from the browser event to the next painted frame.
 React render time = sum of `<Profiler>` `actualDuration` of the table.
 
+### React DevTools Profiler
+
+The same actions recorded in React DevTools Profiler (standalone `react-devtools`, development mode, Ranked view).
+Development mode is slower, so the absolute numbers are higher than in the table above.
+
+| Commit | Initial | Optimized |
+|---|---:|---:|
+| Open log, render, ms | 1,029.9 | 42.4 |
+| Select a row, render, ms | 1,799.6 | 1.7 |
+
+![Open log](screenshots/profiler-open-compare.png)
+![Select a row](screenshots/profiler-select-compare.png)
+
+Single screenshots: `screenshots/profiler-{open,select}-{initial,optimized}.png`.
+
 ## Loading: Lighthouse
 
 | Metric | Initial | All pages lazy | Optimized | Improvement |
