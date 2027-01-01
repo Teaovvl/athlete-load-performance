@@ -9,7 +9,7 @@ and added a data-intensive page to it: the **Sensor log**. It shows **9,543 sens
 with search, filters, sorting and row selection. First I built it the slow way on purpose, measured it,
 found the bottlenecks, and then optimized it step by step, measuring after each step.
 
-The technical report (in Russian) is here: [`docs/Технический_отчет.docx`](docs/Технический_отчет.docx).
+The technical report (in Russian) is here: [`docs/Technical_report_Assignment3.docx`](docs/Technical_report_Assignment3.docx).
 
 ---
 
